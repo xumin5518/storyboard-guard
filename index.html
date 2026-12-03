@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Storyboard Guard — storyboard pack pre-flight checker</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <h1>Storyboard Guard</h1>
+    <p class="tagline">Pre-flight checker for AI comic-drama storyboard packs. Everything runs locally in your browser — nothing is uploaded.</p>
+  </header>
+
+  <nav class="tab-bar" aria-label="Views">
+    <button id="tab-check" class="tab active" type="button">Check a pack</button>
+    <button id="tab-rules" class="tab" type="button">Rules</button>
+  </nav>
+
+  <main>
+    <section id="view-check" aria-label="Check a pack">
+      <section class="card intake" aria-label="Pack intake">
+        <label for="pack-input">Paste a production pack</label>
+        <textarea id="pack-input" rows="14" placeholder="Paste your pack here — segments start with headings like 'Segment 01', 'SEG 1' or '第1段'..."></textarea>
+        <p id="char-hint" class="hint" aria-live="polite">0 characters (minimum 200)</p>
+        <div class="controls">
+          <button id="run-btn" class="primary" type="button" disabled>Run check</button>
+          <button id="sample-btn" type="button">Load sample pack</button>
+          <label class="file-label" for="file-input">Upload .txt / .md</label>
+          <input type="file" id="file-input" accept=".txt,.md" hidden>
+        </div>
+        <div id="error-box" class="error" role="alert" hidden></div>
+      </section>
+
+      <section id="results" class="card" aria-live="polite" hidden>
+        <h2>Report</h2>
+        <div id="summary" class="summary"></div>
+        <button id="export-btn" type="button">Export report (.md)</button>
+        <div id="findings"></div>
+      </section>
+    </section>
+
+    <section id="view-rules" class="card" aria-label="Rule library" hidden>
+      <h2>Rule library</h2>
+      <p>The lists below are the exact keywords the checks use. They are defined in <code>src/rules.js</code>; edit that file to change what the checker looks for.</p>
+      <div id="rules-container"></div>
+    </section>
+  </main>
+
+  <footer>
+    <small>Storyboard Guard — built with Kiro for Kiroween 2026 (Frankenstein category). Local only: your packs never leave this machine.</small>
+  </footer>
+
+  <script src="src/rules.js"></script>
+  <script src="src/parser.js"></script>
+  <script src="src/checks.js"></script>
+  <script src="src/sample-pack.js"></script>
+  <script src="src/app.js"></script>
+  <script src="src/demo.js"></script>
+</body>
+</html>
